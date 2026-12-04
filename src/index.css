@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Reference Palette */
+  --color-charcoal: #4A4A4A;
+  --color-soft-grey: #CBCBCB;
+  --color-warm-ivory: #FFFFE3;
+  --color-dusty-blue: #6D8196;
+
+  /* Semantic Surface & Text Tokens */
+  --bg-main: #FFFFE3;
+  --bg-main-subtle: #F7F7E8;
+  --bg-surface: #FFFFFF;
+  --bg-surface-tinted: #FDFDF5;
+  --bg-secondary-card: rgba(203, 203, 203, 0.22);
+  --bg-sidebar: #4A4A4A;
+  --bg-sidebar-hover: rgba(255, 255, 227, 0.1);
+  --bg-sidebar-active: #6D8196;
+
+  --text-primary: #4A4A4A;
+  --text-secondary: #686868;
+  --text-muted: #868686;
+  --text-on-dark: #FFFFE3;
+  --text-on-accent: #FFFFFF;
+
+  --border-subtle: rgba(203, 203, 203, 0.65);
+  --border-strong: #CBCBCB;
+
+  --accent-primary: #6D8196;
+  --accent-primary-hover: #5B6E82;
+  --accent-soft: rgba(109, 129, 150, 0.14);
+  --accent-softer: rgba(109, 129, 150, 0.08);
+
+  /* Status Badge Tokens (Strictly Palette-Derived) */
+  --status-completed-bg: rgba(109, 129, 150, 0.16);
+  --status-completed-text: #45586B;
+  --status-completed-border: rgba(109, 129, 150, 0.38);
+
+  --status-pending-bg: rgba(255, 255, 227, 0.9);
+  --status-pending-text: #4A4A4A;
+  --status-pending-border: #CBCBCB;
+
+  --status-missed-bg: rgba(74, 74, 74, 0.11);
+  --status-missed-text: #4A4A4A;
+  --status-missed-border: rgba(74, 74, 74, 0.28);
+
+  /* Elevation */
+  --shadow-card: 0 4px 20px -4px rgba(74, 74, 74, 0.06), 0 1px 4px -1px rgba(74, 74, 74, 0.04);
+  --shadow-card-hover: 0 10px 28px -6px rgba(74, 74, 74, 0.1), 0 2px 8px -2px rgba(74, 74, 74, 0.05);
+  --shadow-modal: 0 24px 48px -12px rgba(74, 74, 74, 0.22);
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+[data-theme="neutral"] {
+  --bg-main: #F6F6F0;
+  --bg-main-subtle: #EFEFE6;
+  --bg-surface-tinted: #FAFAF5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-soft-grey);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-dusty-blue);
+}
+
+/* Reusable surface utilities */
+.dm-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.dm-card-interactive:hover {
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--border-strong);
+}
+
+.dm-card-secondary {
+  background-color: var(--bg-secondary-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.25rem;
+}
+
+.dm-pill-btn {
+  border-radius: 9999px;
+  transition: all 0.18s ease;
+}
+
+.dm-input {
+  width: 100%;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 0.875rem;
+  padding: 0.625rem 0.9rem;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  outline: none;
+}
+
+.dm-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.dm-input::placeholder {
+  color: var(--text-muted);
+}
